@@ -13,6 +13,7 @@ namespace FreedomManager.Config
         public bool saveRedirectEnabled = false;
         public bool saveFancyJson = false;
         public int saveRedirectProfile = 0;
+        public bool saveCopyBadges = true;
 
         public FP2LibConfig()
         {
@@ -30,6 +31,7 @@ namespace FreedomManager.Config
                     saveRedirectEnabled = bool.Parse(data["Save Redirection"]["Enabled"]);
                     saveFancyJson = bool.Parse(data["Save Redirection"]["Fancy Json"]);
                     saveRedirectProfile = int.Parse(data["Save Redirection"]["Profile"]);
+                    saveCopyBadges = bool.Parse(data["Save Redirection"]["Copy Badges"]);
                 }
                 catch (Exception ex)
                 {
@@ -51,6 +53,7 @@ namespace FreedomManager.Config
                     data["Save Redirection"]["Enabled"] = saveRedirectEnabled.ToString();
                     data["Save Redirection"]["Fancy Json"] = saveFancyJson.ToString();
                     data["Save Redirection"]["Profile"] = saveRedirectProfile.ToString();
+                    data["Save Redirection"]["Copy Badges"] = saveCopyBadges.ToString();
 
                     //We are trying to write to a file that dissapeared? Make sure the path exists.
                     if (!File.Exists("BepInEx\\config\\000.kuborro.libraries.fp2.fp2lib.cfg"))

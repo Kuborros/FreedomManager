@@ -17,8 +17,8 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using Task = System.Threading.Tasks.Task;
 
 namespace FreedomManager
 {
@@ -26,8 +26,7 @@ namespace FreedomManager
     {
         bool bepisPresent = false;
         bool fp2Found = false;
-        bool melonPresent = false;
-        //bool runningUnderWineOrMono = false;
+        bool langUpdate = false;
         int columnIndex = 0;
         internal string tempname;
         internal List<ModUpdateInfo> modUpdates;
@@ -67,16 +66,13 @@ namespace FreedomManager
             managerConfig = new ManagerConfig();
 
             bepisPresent = loaderHandler.bepinInstalled;
-            melonPresent = loaderHandler.melonInstalled;
             fp2Found = loaderHandler.fp2Found;
-
-            //runningUnderWineOrMono = (IsRunningOnMono() || IsRunningOnWine());
 
             if (!fp2Found)
             {
                 //No FP2, no loader.
                 using (Form tempform = new Form { TopMost = true })
-                    MessageBox.Show(tempform,"Freedom Planet 2 not Found!.\n\n" +
+                    MessageBox.Show(tempform, "Freedom Planet 2 not Found!.\n\n" +
                     "Please ensure the mod manager is in the main game directory.",
                     "", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 Environment.Exit(1);
@@ -105,13 +101,14 @@ namespace FreedomManager
                 bepinVersionLabel.Text = loaderHandler.bepinVersion;
             }
 
-            if (melonPresent)
-            {
-                melonButton.Text = "Uninstall MelonLoader Compat";
-            }
-
             bepInExToolStripMenuItem.Enabled = bepisPresent;
-            melonLoaderToolStripMenuItem.Enabled = melonPresent;
+
+            if (loaderHandler.fp2UnityVersion.ProductMajorPart == 5 && loaderHandler.fp2UnityVersion.ProductMinorPart == 6)
+            {
+                Console.WriteLine("Running in pre-language update branch!");
+            }
+            else langUpdate = true;
+
 
             using (var current = Registry.CurrentUser.OpenSubKey("SOFTWARE\\Classes\\" + "fp2mm"))
             {
@@ -143,34 +140,20 @@ namespace FreedomManager
             {
                 if (loaderHandler.bepinInstalled)
                 {
-                    checkForFP2LibUpdatesAsync(true);
+                    checkForFP2LibUpdatesAsync(true, false);
                 }
             }
             if (managerConfig.autoUpdateMods)
             {
                 checkForModUpdatesAsync(false);
             }
-            if (managerConfig.autoUpdateBepin)
+            if (managerConfig.autoUpdateBepin && fp2Found && bepisPresent)
             {
                 checkForBepInExUpdatesAsync(true);
             }
 
             managerVersionLabel.Text = Application.ProductVersion;
         }
-
-        private static bool IsRunningOnMono()
-        {
-            return Type.GetType("Mono.Runtime") != null;
-        }
-
-        private static bool IsRunningOnWine()
-        {
-            //While a very general check and users on Windows could be silly and add it for multitude of reasons, we do not change any major code paths here
-            //Thus misidentification is acceptable.
-            RegistryKey wineKey = Registry.LocalMachine.OpenSubKey(@"Software\Wine", false);
-            return (wineKey != null);
-        }
-
 
         private void updateConfigUi()
         {
@@ -179,7 +162,6 @@ namespace FreedomManager
 
             bepInExToolStripMenuItem.Enabled = bepisPresent;
             reinstallSplashButton.Enabled = bepisPresent;
-            melonLoaderToolStripMenuItem.Enabled = melonPresent;
             openLogfileToolStripMenuItem.Enabled = File.Exists(Path.Combine(Path.GetFullPath("."), "BepInEx\\LogOutput.log"));
 
             if (bepinConfig.confExists)
@@ -193,8 +175,6 @@ namespace FreedomManager
                 hideLogsCheckBox.Checked = bepinConfig.UnityLogListening;
                 unityFileCheckBox.Checked = bepinConfig.WriteUnityLog;
                 appendLogCheckBox.Checked = bepinConfig.AppendLog;
-                splashEnableCheckBox.Checked = bepinConfig.SplashEnabled;
-                splashWithConsoleCheckBox.Checked = !bepinConfig.OnlyNoConsole;
                 logLevelTextBox.Text = bepinConfig.LogLevels;
                 harmonyLogTextBox.Text = bepinConfig.HarmonyLogLevels;
 
@@ -240,9 +220,6 @@ namespace FreedomManager
                 reinstallSplashButton.Enabled = loaderHandler.bepinInstalled;
             }
             else splashInstalledOkLabel.Text = "Installed!";
-
-            melonButton.Enabled = loaderHandler.bepinInstalled;
-            //modUpdateCheckBox.Enabled = loaderHandler.bepinInstalled;
 
             managerAutoUpdateCheckBox.Checked = managerConfig.autoUpdateManager;
             bepinUpdateCheckbox.Checked = managerConfig.autoUpdateBepin;
@@ -454,7 +431,7 @@ namespace FreedomManager
             }
         }
 
-        private async Task checkForFP2LibUpdatesAsync(bool hideNoUpdates)
+        private async Task checkForFP2LibUpdatesAsync(bool hideNoUpdates, bool forceInstall)
         {
             using (WebClient client = new WebClient())
             {
@@ -477,7 +454,11 @@ namespace FreedomManager
                     string remoteVersion = release.tag_name.Split('-')[0];
                     Version remote = new Version(remoteVersion);
 
-                    if (remote > local)
+                    if (forceInstall)
+                    {
+                        await AsyncModDownloadGitHub(new Uri(release.downloadUrl), release.filename);
+                    }
+                    else if (remote > local)
                     {
                         using (ManagerUpdateInfoForm updateForm = new ManagerUpdateInfoForm())
                         {
@@ -725,7 +706,7 @@ namespace FreedomManager
                 }
                 RenderList();
                 if (loaderHandler.bepinInstalled)
-                    checkForFP2LibUpdatesAsync(true);
+                    checkForFP2LibUpdatesAsync(true, true);
             }
             catch (Exception ex)
             {
@@ -751,49 +732,6 @@ namespace FreedomManager
         {
             RenderList();
             updateConfigUi();
-        }
-        private void melonButton_Click(object sender, EventArgs e)
-        {
-
-            DialogResult dialogResult = MessageBox.Show("Important!\n\n" +
-                "MelonLoader compat is meant only to run mods requiring it.\n" +
-                "You do NOT need it, unless you want to use these specific mods.\n" +
-                "Bug reports for BepInEx mods where MelonLoader is installed will be ignored!\n\n" +
-                "Do you still want to proceed?", "MelonLoader Installation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-            if (dialogResult == DialogResult.Yes)
-            {
-                try
-                {
-                    if (loaderHandler.installMLLoader())
-                    {
-                        MessageBox.Show(this, "MelonLoader plugin installed!\n\n" +
-                        "Melon Loader mods can now be installed. Please be aware that MelonLoader can be heavy on the game.",
-                        Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                        melonPresent = true;
-                        RenderList();
-                        melonButton.Text = "Uninstall MelonLoader Compat";
-                    }
-                    else
-                    {
-                        MessageBox.Show(this, "MelonLoader plugin uninstalled!\n\n" +
-                        "",
-                        Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                        melonPresent = false;
-                        melonButton.Text = "Install MelonLoader Compat";
-                        RenderList();
-                    }
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(this, "Unpacking MelonLoader failed!.\n\n" +
-                    "Error info: " + ex.Message,
-                    Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-                updateConfigUi();
-            }
         }
 
         private void handlerButton_Click(object sender, EventArgs e)
@@ -917,7 +855,7 @@ namespace FreedomManager
             if (listView1.FocusedItem != null) //Prevents the initial checking of every item from firing an event
             {
                 ModInfo info = (ModInfo)e.Item.Tag;
-                if (info.Type == ModType.JSONNPC || info.Type == ModType.STAGE || info.Type == ModType.SPECIAL || info.InternalMod)
+                if (info.Type == ModType.JSONNPC || info.Type == ModType.SPECIAL || info.InternalMod)
                 {
                     //These types cannot be disabled. Winforms UI does not let you show it nicely without custom drawing, so we just force the option always on.
                     e.Item.Checked = true;
@@ -954,17 +892,6 @@ namespace FreedomManager
                 {
                     path = "BepInEx\\config\\NPCLibEzNPC";
                 }
-                else if (melonPresent)
-                {
-                    if (modInfo.Type == ModType.MELONMOD) //Melon mod
-                    {
-                        if (modInfo.Enabled)
-                            path = "MLLoader\\mods";
-                        else
-                            path = "MLLoader\\mods-disabled";
-                    }
-
-                }
                 Process.Start("explorer", Path.Combine(Path.GetFullPath("."), path));
             }
         }
@@ -973,12 +900,6 @@ namespace FreedomManager
         {
             if (Directory.Exists(Path.Combine(Path.GetFullPath("."), "BepInEx\\plugins")))
                 Process.Start("explorer", Path.Combine(Path.GetFullPath("."), "BepInEx\\plugins"));
-        }
-
-        private void melonLoaderToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            if (Directory.Exists(Path.Combine(Path.GetFullPath("."), "MLLoader\\mods")))
-                Process.Start("explorer", Path.Combine(Path.GetFullPath("."), "MLLoader\\mods"));
         }
 
         private void installModToolStripMenuItem_Click(object sender, EventArgs e)
@@ -1003,7 +924,7 @@ namespace FreedomManager
             if (modInfo.GitHub == "" || modInfo.GitHub == null)
             {
                 contextMenuStrip1.Items[1].Enabled = false;
-            } 
+            }
             else
                 contextMenuStrip1.Items[1].Enabled = true;
 
@@ -1065,7 +986,7 @@ namespace FreedomManager
         private async void updateCheckButton_Click(object sender, EventArgs e)
         {
             await Task.Run(() => CheckForUpdatesAsync(false));
-            await checkForFP2LibUpdatesAsync(true);
+            await checkForFP2LibUpdatesAsync(true, false);
         }
 
         private void fp2libAutoUpdateCheckBox_CheckedChanged(object sender, EventArgs e)
@@ -1135,16 +1056,6 @@ namespace FreedomManager
             LaunchParamsTextBox.Enabled = customLaunchParamCheckBox.Checked;
         }
 
-        private void splashEnableCheckBox_CheckedChanged(object sender, EventArgs e)
-        {
-            bepinConfig.SplashEnabled = splashEnableCheckBox.Checked;
-        }
-
-        private void splashWithConsoleCheckBox_CheckedChanged(object sender, EventArgs e)
-        {
-            bepinConfig.OnlyNoConsole = !splashWithConsoleCheckBox.Checked;
-        }
-
         private void forceNonSteamCheckBox_CheckedChanged(object sender, EventArgs e)
         {
             loaderHandler.runningUnderSteam = !forceNonSteamCheckBox.Checked;
@@ -1161,11 +1072,6 @@ namespace FreedomManager
         private void doorstopFileLogCheckBox_CheckedChanged(object sender, EventArgs e)
         {
             doorstopConfig.RedirectOutputLog = doorstopFileLogCheckBox.Checked;
-        }
-
-        private void disableMultiFolderBox_CheckedChanged(object sender, EventArgs e)
-        {
-            
         }
 
         private async void bepinUpdateButton_Click(object sender, EventArgs e)
