@@ -10,9 +10,9 @@ namespace FreedomManager.Mod
     {
         //These updates can cause breaking changes, so they are verified by hand.
         //TODO: Figure out some nicer way to push this without updating whole mod manager
-        public static readonly Uri latestStableBepInEx5 = new Uri("https://api.github.com/repos/BepInEx/BepInEx/releases/284094293");
-        public static readonly Uri latestStableBepInEx5File = new Uri("https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.5/BepInEx_win_x86_5.4.23.5.zip");
-        public static readonly string latestStableBepInEx5Ver = "5.4.23.5";
+        public static readonly Uri latestStableBepInEx5 = new Uri("https://api.github.com/repos/BepInEx/BepInEx/releases/422404262");
+        public static readonly Uri latestStableBepInEx5File = new Uri("https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x86_5.4.23.6.zip");
+        public static readonly string latestStableBepInEx5Ver = "5.4.23.6";
 
         public bool bepinInstalled;
         public bool fp2Found;
@@ -100,11 +100,11 @@ namespace FreedomManager.Mod
                     if (File.Exists("BepInEx\\plugins\\ConfigurationManager.dll"))
                         File.Delete("BepInEx\\plugins\\ConfigurationManager.dll");
 
-                    client.DownloadFile(new Uri("https://github.com/BepInEx/BepInEx.ConfigurationManager/releases/download/v18.3/BepInEx.ConfigurationManager.BepInEx5_v18.3.zip"), "BepInExSplash.zip");
+                    client.DownloadFile(new Uri("https://github.com/BepInEx/BepInEx.ConfigurationManager/releases/download/v19.0/BepInEx.ConfigurationManager_BepInEx5_v19.0.zip"), "BepInExSplash.zip");
                     FreedomManager.modHandler.InstallMod("BepInExSplash.zip", true);
 
                     ModInfo configMan = new ModInfo("Configuration Manager","ManlyMarco",ModType.BEPINMOD);
-                    configMan.Version = "v18.3";
+                    configMan.Version = "v19.0";
                     configMan.InternalMod = true;
                     string jsonString = JsonSerializer.Serialize(configMan);
                     File.WriteAllText("BepInEx\\plugins\\ConfigurationManager\\modinfo.json", jsonString);
