@@ -244,7 +244,14 @@ namespace FreedomManager.Mod
                     {
                         if (!reader.Entry.IsDirectory && reader.Entry.Key != "FP2.exe")
                         {
-                            Console.WriteLine(reader.Entry.Key);
+
+                            string fullDestDir = Path.GetFullPath(path);
+                            string dirPath = Path.GetFullPath(Path.Combine(fullDestDir, reader.Entry.Key));
+                            if (!dirPath.StartsWith(fullDestDir))
+                                throw new ExtractionException(
+                                    "Entry is trying to create a directory outside of the destination directory. Very sus!");
+
+                            Console.WriteLine(dirPath);
 
                             //TODO: Regex this \/, mods with modinfo should get a file index for better uninstall (to nuke extra assets and such..)
                             //BepInEx/plugins/Modname/modinfo.json

@@ -107,7 +107,15 @@ namespace FreedomManager
             {
                 Console.WriteLine("Running in pre-language update branch!");
             }
-            else langUpdate = true;
+            else
+            {
+                langUpdate = true;
+                using (Form tempform = new Form { TopMost = true })
+                    MessageBox.Show(tempform, "Unknown version of FP2!\n\n" +
+                        "Seems you are running some unknown version of FP2 - likely the language update! Please be aware that older mods will likely not work!",
+                        "", MessageBoxButtons.OK, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button1);
+
+            }
 
 
             using (var current = Registry.CurrentUser.OpenSubKey("SOFTWARE\\Classes\\" + "fp2mm"))

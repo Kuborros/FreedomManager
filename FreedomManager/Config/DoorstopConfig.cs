@@ -19,12 +19,7 @@ namespace FreedomManager.Config
             if (File.Exists("doorstop_config.ini"))
             {
                 try
-                {
-                    if (!File.Exists("disabled_mods.list"))
-                        File.Create("disabled_mods.list").Close();
-
-                    Directory.CreateDirectory("Mods");
-                    
+                {      
                     var parser = new IniDataParser();
                     string basedir = Path.GetFullPath(".");
                     parser.Configuration.CommentString = "#";
