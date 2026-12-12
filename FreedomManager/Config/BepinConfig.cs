@@ -17,8 +17,6 @@ namespace FreedomManager
         public bool WriteUnityLog = true, AppendLog = false, FileLog = true;
         //[Harmony.Logger]
         public string HarmonyLogLevels = "Warn, Error";
-        //[SplashScreen]
-        public bool SplashEnabled = false, OnlyNoConsole = true;
 
         public BepinConfig()
         {
@@ -46,9 +44,6 @@ namespace FreedomManager
 
                     HarmonyLogLevels = data["Harmony.Logger"]["LogChannels"];
 
-                    //SplashEnabled = bool.Parse(data["SplashScreen"]["Enabled"]);
-                    SplashEnabled = false;
-                    OnlyNoConsole = bool.Parse(data["SplashScreen"]["OnlyNoConsole"]);
                 }
                 catch (Exception ex)
                 {
@@ -78,9 +73,6 @@ namespace FreedomManager
                 data["Logging.Disk"]["Enabled"] = FileLog.ToString();
 
                 data["Harmony.Logger"]["LogChannels"] = HarmonyLogLevels;
-
-                data["SplashScreen"]["Enabled"] = SplashEnabled.ToString();
-                data["SplashScreen"]["OnlyNoConsole"] = OnlyNoConsole.ToString();
 
                 //We can technically construct the file ourselves, and BepInEx will accept it.
                 //If somehow you delete the file after we loaded it, this will ensure we still save it and not crash horribly.

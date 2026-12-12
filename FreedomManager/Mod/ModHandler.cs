@@ -23,9 +23,7 @@ namespace FreedomManager.Mod
     {
         BepinDir,
         PluginDir,
-        MelonDir,
         DllDir,
-        WorkshopDir,
         None
     }
 
@@ -51,10 +49,6 @@ namespace FreedomManager.Mod
                 modList.AddRange(BepinScan("BepInEx\\patchers", ModType.BEPINPATCHDIR));
             }
 
-            if (FreedomManager.loaderHandler.melonInstalled)
-            {
-                modList.AddRange(MelonScan());
-            }
             if (FreedomManager.loaderHandler.fp2libInstalled && FreedomManager.loaderHandler.bepinInstalled)
             {
                 modList.AddRange(NPCScan());
@@ -81,10 +75,6 @@ namespace FreedomManager.Mod
                         {
                             return ArchiveType.PluginDir;
                         }
-                        if (reader.Entry.Key.ToLower().StartsWith("mods"))
-                        {
-                            return ArchiveType.MelonDir;
-                        }
                     }
                 }
             }
@@ -105,10 +95,6 @@ namespace FreedomManager.Mod
                         {
                             return ArchiveType.PluginDir;
                         }
-                        if (entry.Key.ToLower().StartsWith("mods"))
-                        {
-                            return ArchiveType.MelonDir;
-                        }
                     }
                 }
             }
@@ -123,7 +109,6 @@ namespace FreedomManager.Mod
             {
                 Directory.CreateDirectory("BepInEx\\plugins-disabled");
                 Directory.CreateDirectory("BepInEx\\patchers-disabled");
-                Directory.CreateDirectory("MLLoader\\Mods-disabled");
 
                 string sourceDir;
                 string destDir;
@@ -136,10 +121,6 @@ namespace FreedomManager.Mod
                         case ModType.BEPINDLL:
                             sourceDir = "BepInEx\\plugins\\";
                             destDir = "BepInEx\\plugins-disabled\\";
-                            break;
-                        case ModType.MELONMOD:
-                            sourceDir = "MLLoader\\Mods\\";
-                            destDir = "MLLoader\\Mods-disabled\\";
                             break;
                         case ModType.BEPINPATCHDLL:
                         case ModType.BEPINPATCHDIR:
@@ -158,10 +139,6 @@ namespace FreedomManager.Mod
                             sourceDir = "BepInEx\\plugins-disabled\\";
                             destDir = "BepInEx\\plugins\\";
                             break;
-                        case ModType.MELONMOD:
-                            sourceDir = "MLLoader\\Mods-disabled\\";
-                            destDir = "MLLoader\\Mods\\";
-                            break;
                         case ModType.BEPINPATCHDLL:
                         case ModType.BEPINPATCHDIR:
                             sourceDir = "BepInEx\\patchers-disabled\\";
@@ -178,7 +155,6 @@ namespace FreedomManager.Mod
                         return !info.Enabled;
                     case ModType.BEPINDLL:
                     case ModType.BEPINPATCHDLL:
-                    case ModType.MELONMOD:
                         File.Move(sourceDir + info.Dirname + ".dll", destDir + info.Dirname + ".dll");
                         return !info.Enabled;
                 }
@@ -239,13 +215,6 @@ namespace FreedomManager.Mod
                         else
                             File.Delete("BepInEx\\patchers-disabled\\" + modInfo.Dirname + ".dll");
                     }
-                    if (modInfo.Type == ModType.MELONMOD) //Melon mod
-                    {
-                        if (modInfo.Enabled)
-                            File.Delete("MLLoader\\mods\\" + modInfo.Dirname + ".dll");
-                        else
-                            File.Delete("MLLoader\\mods-disabled\\" + modInfo.Dirname + ".dll");
-                    }
                     if (modInfo.Type == ModType.JSONNPC)
                     {
                         File.Delete("BepInEx\\config\\NPCLibEzNPC\\" + modInfo.Dirname);
@@ -261,15 +230,9 @@ namespace FreedomManager.Mod
         private void ExtractMod(string file, ArchiveType type)
         {
             string path = ".";
-            switch (type)
+            if (type == ArchiveType.PluginDir)
             {
-                //Path magic so files go where they should
-                case ArchiveType.MelonDir:
-                    path = "MLLoader";
-                    break;
-                case ArchiveType.PluginDir:
                     path = "BepInEX";
-                    break;
             }
             if (Path.GetExtension(file) != ".7z")
             {
@@ -321,8 +284,6 @@ namespace FreedomManager.Mod
 
             string dirEnabled = "BepInEx\\plugins";
             string dirDisabled = "BepInEx\\plugins-disabled";
-            string dirEnabledM = "MLLoader\\Mods";
-            string dirDisabledM = "MLLoader\\Mods-disabled";
 
             //Horrible hack. Ensures that any inconsistent half-disabled mods are cleaned up if we crash. With no dupes overhead is minimal even with 100s of mods.
 
@@ -336,16 +297,6 @@ namespace FreedomManager.Mod
                         string modname = Path.GetFileName(f);
                         if (File.Exists(dirDisabled + "\\" + modname))
                             File.Delete(dirDisabled + "\\" + modname);
-                    }
-                }
-                foreach (string f in Directory.GetFiles(dirEnabledM))
-                {
-
-                    if (Path.GetExtension(f) == ".dll")
-                    { //Loose .dll mods wont have any extra files, can nuke blindly. Melon edition.
-                        string modname = Path.GetFileName(f);
-                        if (File.Exists(dirDisabledM + "\\" + modname))
-                            File.Delete(dirDisabledM + "\\" + modname);
                     }
                 }
                 foreach (string d in Directory.GetDirectories(dirEnabled))
@@ -490,54 +441,6 @@ namespace FreedomManager.Mod
                 Console.WriteLine(ex.Message);
             }
 
-
-            return list;
-        }
-
-        public List<ModInfo> MelonScan()
-        {
-            //Separate, since we usually don't have melon mods around. No need to scan empty places.
-
-            string dir = "MLLoader\\Mods";
-            List<ModInfo> list = new List<ModInfo>();
-            try
-            {
-                foreach (string f in Directory.GetFiles(dir))
-                {
-
-                    if (Path.GetExtension(f) == ".dll")
-                    {
-                        string modname = Path.GetFileNameWithoutExtension(f);
-                        list.Add(new ModInfo(modname, ModType.MELONMOD));
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-            }
-
-            dir = "MLLoader\\Mods-disabled";
-            try
-            {
-                foreach (string f in Directory.GetFiles(dir))
-                {
-
-                    if (Path.GetExtension(f) == ".dll")
-                    {
-                        string modname = Path.GetFileNameWithoutExtension(f);
-                        ModInfo info = new ModInfo(modname, ModType.MELONMOD)
-                        {
-                            Enabled = false
-                        };
-                        list.Add(info);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-            }
 
             return list;
         }

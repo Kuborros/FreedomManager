@@ -11,15 +11,6 @@ namespace FreedomManager.Config
         //[UnityDoorstop]
         public bool DoorstopEnabled = true, RedirectOutputLog = false, EnableDebugger = false;
         public string DllSearchPathOverride = "";
-        /*
-        //[MultiFolderLoader]
-        public string ModsbaseDir = "";
-        public string DisabledModsListPath = "";
-        private readonly bool EnableAdditionalDirectories = true;
-        //[MultiFolderLoader_Workshop]
-        public string WorkshopModsBaseDir = "";
-        public string WorkshopDisabledModsListPath = "";
-        */
 
         public DoorstopConfig()
         {
@@ -43,18 +34,6 @@ namespace FreedomManager.Config
                     RedirectOutputLog = bool.Parse(data["General"]["redirect_output_log"]);
                     DllSearchPathOverride = data["UnityMono"]["dll_search_path_override"];
                     EnableDebugger = bool.Parse(data["UnityMono"]["debug_enabled"]);
-
-                    //Used for multi folder loader. Currently unused due to steam workshop plans being abandoned by GT.
-                    /*
-                    ModsbaseDir = basedir + "\\Mods";
-                    DisabledModsListPath = "disabled_mods.list";
-
-                    if (FreedomManager.loaderHandler.runningUnderSteam)
-                    {
-                        WorkshopModsBaseDir = basedir.Replace("common\\Freedom Planet 2", "workshop\\content\\595500");
-                        WorkshopDisabledModsListPath = "disabled_mods.list";
-                    }
-                    */
                     
                 }
                 catch (Exception ex)
@@ -77,18 +56,6 @@ namespace FreedomManager.Config
                 data["General"]["redirect_output_log"] = RedirectOutputLog.ToString();
                 data["UnityMono"]["dll_search_path_override"] = DllSearchPathOverride;
                 data["UnityMono"]["debug_enabled"] = EnableDebugger.ToString();
-
-                /*
-                data["MultiFolderLoader"]["baseDir"] = ModsbaseDir;
-                data["MultiFolderLoader"]["disabledModsListPath"] = DisabledModsListPath;
-                data["MultiFolderLoader"]["enableAdditionalDirectories"] = EnableAdditionalDirectories.ToString();
-
-                if (FreedomManager.loaderHandler.runningUnderSteam)
-                {
-                    data["MultiFolderLoader_Workshop"]["baseDir"] = WorkshopModsBaseDir;
-                    data["MultiFolderLoader_Workshop"]["disabledModsListPath"] = WorkshopDisabledModsListPath;
-                }
-                */
                 File.WriteAllText("doorstop_config.ini", data.ToString());
 
             }

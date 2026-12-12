@@ -45,7 +45,6 @@
             this.fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.openModsFolderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.bepInExToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.melonLoaderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.openLogfileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.installModToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -62,8 +61,6 @@
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.bepinUpdateButton = new System.Windows.Forms.Button();
             this.bepinConfgroupBox = new System.Windows.Forms.GroupBox();
-            this.splashWithConsoleCheckBox = new System.Windows.Forms.CheckBox();
-            this.splashEnableCheckBox = new System.Windows.Forms.CheckBox();
             this.enableConsoleCheckBox = new System.Windows.Forms.CheckBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.customLaunchParamCheckBox = new System.Windows.Forms.CheckBox();
@@ -71,6 +68,9 @@
             this.checkForModUpdatesButton = new System.Windows.Forms.Button();
             this.updateCheckButton = new System.Windows.Forms.Button();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.bepinUpdateCheckbox = new System.Windows.Forms.CheckBox();
+            this.bepinVersionLabel = new System.Windows.Forms.Label();
+            this.label15 = new System.Windows.Forms.Label();
             this.modUpdateCheckBox = new System.Windows.Forms.CheckBox();
             this.fp2libVersionLabel = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -109,16 +109,11 @@
             this.splashInstalledOkLabel = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.melonButton = new System.Windows.Forms.Button();
             this.resPatchButton = new System.Windows.Forms.Button();
             this.fp2resComboBox = new System.Windows.Forms.ComboBox();
             this.fp2resCheckBox = new System.Windows.Forms.CheckBox();
             this.saveButton = new System.Windows.Forms.Button();
             this.helpProvider1 = new System.Windows.Forms.HelpProvider();
-            this.label15 = new System.Windows.Forms.Label();
-            this.bepinVersionLabel = new System.Windows.Forms.Label();
-            this.label16 = new System.Windows.Forms.Label();
-            this.bepinUpdateCheckbox = new System.Windows.Forms.CheckBox();
             this.contextMenuStrip1.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.tabControl1.SuspendLayout();
@@ -131,7 +126,6 @@
             this.tabPage3.SuspendLayout();
             this.bepinGroupBox.SuspendLayout();
             this.groupBox5.SuspendLayout();
-            this.groupBox2.SuspendLayout();
             this.SuspendLayout();
             // 
             // savePlay
@@ -255,8 +249,7 @@
             // openModsFolderToolStripMenuItem
             // 
             this.openModsFolderToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.bepInExToolStripMenuItem,
-            this.melonLoaderToolStripMenuItem});
+            this.bepInExToolStripMenuItem});
             this.openModsFolderToolStripMenuItem.Name = "openModsFolderToolStripMenuItem";
             this.openModsFolderToolStripMenuItem.Size = new System.Drawing.Size(172, 22);
             this.openModsFolderToolStripMenuItem.Text = "Open Mods Folder";
@@ -264,16 +257,9 @@
             // bepInExToolStripMenuItem
             // 
             this.bepInExToolStripMenuItem.Name = "bepInExToolStripMenuItem";
-            this.bepInExToolStripMenuItem.Size = new System.Drawing.Size(144, 22);
+            this.bepInExToolStripMenuItem.Size = new System.Drawing.Size(115, 22);
             this.bepInExToolStripMenuItem.Text = "BepInEx";
             this.bepInExToolStripMenuItem.Click += new System.EventHandler(this.bepInExToolStripMenuItem_Click);
-            // 
-            // melonLoaderToolStripMenuItem
-            // 
-            this.melonLoaderToolStripMenuItem.Name = "melonLoaderToolStripMenuItem";
-            this.melonLoaderToolStripMenuItem.Size = new System.Drawing.Size(144, 22);
-            this.melonLoaderToolStripMenuItem.Text = "MelonLoader";
-            this.melonLoaderToolStripMenuItem.Click += new System.EventHandler(this.melonLoaderToolStripMenuItem_Click);
             // 
             // openLogfileToolStripMenuItem
             // 
@@ -415,9 +401,6 @@
             // 
             // bepinConfgroupBox
             // 
-            this.bepinConfgroupBox.Controls.Add(this.label16);
-            this.bepinConfgroupBox.Controls.Add(this.splashWithConsoleCheckBox);
-            this.bepinConfgroupBox.Controls.Add(this.splashEnableCheckBox);
             this.bepinConfgroupBox.Controls.Add(this.enableConsoleCheckBox);
             this.bepinConfgroupBox.Location = new System.Drawing.Point(8, 6);
             this.bepinConfgroupBox.Name = "bepinConfgroupBox";
@@ -425,30 +408,6 @@
             this.bepinConfgroupBox.TabIndex = 16;
             this.bepinConfgroupBox.TabStop = false;
             this.bepinConfgroupBox.Text = "BepInEx Config";
-            // 
-            // splashWithConsoleCheckBox
-            // 
-            this.splashWithConsoleCheckBox.AutoSize = true;
-            this.splashWithConsoleCheckBox.Enabled = false;
-            this.splashWithConsoleCheckBox.Location = new System.Drawing.Point(6, 65);
-            this.splashWithConsoleCheckBox.Name = "splashWithConsoleCheckBox";
-            this.splashWithConsoleCheckBox.Size = new System.Drawing.Size(246, 17);
-            this.splashWithConsoleCheckBox.TabIndex = 3;
-            this.splashWithConsoleCheckBox.Text = "Show Loading Splash even with Console open";
-            this.splashWithConsoleCheckBox.UseVisualStyleBackColor = true;
-            this.splashWithConsoleCheckBox.CheckedChanged += new System.EventHandler(this.splashWithConsoleCheckBox_CheckedChanged);
-            // 
-            // splashEnableCheckBox
-            // 
-            this.splashEnableCheckBox.AutoSize = true;
-            this.splashEnableCheckBox.Enabled = false;
-            this.splashEnableCheckBox.Location = new System.Drawing.Point(6, 42);
-            this.splashEnableCheckBox.Name = "splashEnableCheckBox";
-            this.splashEnableCheckBox.Size = new System.Drawing.Size(135, 17);
-            this.splashEnableCheckBox.TabIndex = 2;
-            this.splashEnableCheckBox.Text = "Enable Loading Splash";
-            this.splashEnableCheckBox.UseVisualStyleBackColor = true;
-            this.splashEnableCheckBox.CheckedChanged += new System.EventHandler(this.splashEnableCheckBox_CheckedChanged);
             // 
             // enableConsoleCheckBox
             // 
@@ -528,6 +487,36 @@
             this.groupBox3.TabIndex = 0;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Automatic updates";
+            // 
+            // bepinUpdateCheckbox
+            // 
+            this.bepinUpdateCheckbox.AutoSize = true;
+            this.bepinUpdateCheckbox.Location = new System.Drawing.Point(205, 19);
+            this.bepinUpdateCheckbox.Name = "bepinUpdateCheckbox";
+            this.bepinUpdateCheckbox.Size = new System.Drawing.Size(206, 17);
+            this.bepinUpdateCheckbox.TabIndex = 5;
+            this.bepinUpdateCheckbox.Text = "Check for BepInEx updates on startup";
+            this.bepinUpdateCheckbox.UseVisualStyleBackColor = true;
+            this.bepinUpdateCheckbox.CheckedChanged += new System.EventHandler(this.bepinUpdateCheckbox_CheckedChanged);
+            // 
+            // bepinVersionLabel
+            // 
+            this.bepinVersionLabel.AutoSize = true;
+            this.bepinVersionLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(254)));
+            this.bepinVersionLabel.Location = new System.Drawing.Point(142, 84);
+            this.bepinVersionLabel.Name = "bepinVersionLabel";
+            this.bepinVersionLabel.Size = new System.Drawing.Size(30, 13);
+            this.bepinVersionLabel.TabIndex = 21;
+            this.bepinVersionLabel.Text = "N/A";
+            // 
+            // label15
+            // 
+            this.label15.AutoSize = true;
+            this.label15.Location = new System.Drawing.Point(3, 84);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(131, 13);
+            this.label15.TabIndex = 20;
+            this.label15.Text = "Current BepInEx5 Version:";
             // 
             // modUpdateCheckBox
             // 
@@ -934,23 +923,11 @@
             // 
             // groupBox2
             // 
-            this.groupBox2.Controls.Add(this.melonButton);
-            this.groupBox2.Location = new System.Drawing.Point(6, 392);
+            this.groupBox2.Location = new System.Drawing.Point(0, 0);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(462, 97);
-            this.groupBox2.TabIndex = 9;
+            this.groupBox2.Size = new System.Drawing.Size(200, 100);
+            this.groupBox2.TabIndex = 11;
             this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Compatibility";
-            // 
-            // melonButton
-            // 
-            this.melonButton.Location = new System.Drawing.Point(6, 19);
-            this.melonButton.Name = "melonButton";
-            this.melonButton.Size = new System.Drawing.Size(209, 72);
-            this.melonButton.TabIndex = 8;
-            this.melonButton.Text = "Install MelonLoader Compat";
-            this.melonButton.UseVisualStyleBackColor = true;
-            this.melonButton.Click += new System.EventHandler(this.melonButton_Click);
             // 
             // resPatchButton
             // 
@@ -982,45 +959,6 @@
             this.saveButton.Text = "Save";
             this.saveButton.UseVisualStyleBackColor = true;
             this.saveButton.Click += new System.EventHandler(this.saveButton_Click);
-            // 
-            // label15
-            // 
-            this.label15.AutoSize = true;
-            this.label15.Location = new System.Drawing.Point(3, 84);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(131, 13);
-            this.label15.TabIndex = 20;
-            this.label15.Text = "Current BepInEx5 Version:";
-            // 
-            // bepinVersionLabel
-            // 
-            this.bepinVersionLabel.AutoSize = true;
-            this.bepinVersionLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(254)));
-            this.bepinVersionLabel.Location = new System.Drawing.Point(142, 84);
-            this.bepinVersionLabel.Name = "bepinVersionLabel";
-            this.bepinVersionLabel.Size = new System.Drawing.Size(30, 13);
-            this.bepinVersionLabel.TabIndex = 21;
-            this.bepinVersionLabel.Text = "N/A";
-            // 
-            // label16
-            // 
-            this.label16.AutoSize = true;
-            this.label16.Location = new System.Drawing.Point(142, 43);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(301, 13);
-            this.label16.TabIndex = 4;
-            this.label16.Text = "- Currently disabled due to Discord detecting it as wrong game!";
-            // 
-            // bepinUpdateCheckbox
-            // 
-            this.bepinUpdateCheckbox.AutoSize = true;
-            this.bepinUpdateCheckbox.Location = new System.Drawing.Point(205, 19);
-            this.bepinUpdateCheckbox.Name = "bepinUpdateCheckbox";
-            this.bepinUpdateCheckbox.Size = new System.Drawing.Size(206, 17);
-            this.bepinUpdateCheckbox.TabIndex = 5;
-            this.bepinUpdateCheckbox.Text = "Check for BepInEx updates on startup";
-            this.bepinUpdateCheckbox.UseVisualStyleBackColor = true;
-            this.bepinUpdateCheckbox.CheckedChanged += new System.EventHandler(this.bepinUpdateCheckbox_CheckedChanged);
             // 
             // FreedomManager
             // 
@@ -1059,7 +997,6 @@
             this.bepinGroupBox.PerformLayout();
             this.groupBox5.ResumeLayout(false);
             this.groupBox5.PerformLayout();
-            this.groupBox2.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1088,7 +1025,6 @@
         private System.Windows.Forms.ToolStripMenuItem openFolderToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem openModsFolderToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem bepInExToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem melonLoaderToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem installModToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem exitToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem seeOnGameBananaToolStripMenuItem;
@@ -1121,7 +1057,6 @@
         private System.Windows.Forms.TextBox LaunchParamsTextBox;
         private System.Windows.Forms.HelpProvider helpProvider1;
         private System.Windows.Forms.TabPage tabPage3;
-        private System.Windows.Forms.Button melonButton;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.GroupBox groupBox5;
         private System.Windows.Forms.GroupBox bepinGroupBox;
@@ -1131,8 +1066,6 @@
         private System.Windows.Forms.CheckBox hideLogsCheckBox;
         private System.Windows.Forms.CheckBox noConsoleCloseCheckBox;
         private System.Windows.Forms.GroupBox bepinConfgroupBox;
-        private System.Windows.Forms.CheckBox splashWithConsoleCheckBox;
-        private System.Windows.Forms.CheckBox splashEnableCheckBox;
         private System.Windows.Forms.CheckBox enableConsoleCheckBox;
         private System.Windows.Forms.TextBox logLevelTextBox;
         private System.Windows.Forms.Label label2;
@@ -1153,7 +1086,6 @@
         private System.Windows.Forms.Button bepinUpdateButton;
         private System.Windows.Forms.Label bepinVersionLabel;
         private System.Windows.Forms.Label label15;
-        private System.Windows.Forms.Label label16;
         private System.Windows.Forms.CheckBox bepinUpdateCheckbox;
     }
 }

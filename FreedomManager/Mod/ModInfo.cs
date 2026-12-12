@@ -16,17 +16,6 @@ namespace FreedomManager
     }
     */
 
-    /*
-    {
-        "ManifestVer":2,
-        "Name":"",
-        "Author":"",
-        "Version":"",
-        "Loader":"",
-        "GitHub":"https://github.com/Author/Repo"
-    }
-*/
-
 
     public enum ModType
     {
@@ -34,19 +23,12 @@ namespace FreedomManager
         BEPINDLL,
         BEPINPATCHDLL,
         BEPINPATCHDIR,
-        MELONMOD,
         LIBRARY,
         JSONNPC,
         STAGE,
         SPECIAL
     }
 
-    public enum ModLocation
-    {
-        WORKSHOP,
-        MODSDIR,
-        LEGACY
-    }
     [Serializable]
     public class ModInfo
     {
@@ -58,7 +40,6 @@ namespace FreedomManager
         public bool? HasAssets { get; set; }
         public int? GBID { get; set; }
         public ModType? Type { get; set; }
-        public ModLocation Location { get; set; }
         public string Dirname { get; set; }
         public bool Enabled { get; set; }
         public bool HasIndex { get; set; }
@@ -78,9 +59,7 @@ namespace FreedomManager
             if (loader.ToLower() == "bepinex" || loader.ToLower() == "bepin")
             {
                 Loader = "BepInEx";
-                Location = ModLocation.LEGACY;
             }
-            else if (loader.ToLower() == "melonloader" || loader.ToLower() == "melon") Loader = "MelonLoader";
             else Loader = "Unknown";
 
             if (!hasAssets.HasValue)
@@ -100,7 +79,6 @@ namespace FreedomManager
                 GBID = 0;
             }
             else GBID = gBID;
-            Location = ModLocation.LEGACY;
             GitHub = gitHub;
             Dirname = "invalid-directory-to-be-set";
             Enabled = true;
@@ -118,12 +96,9 @@ namespace FreedomManager
             else if (archiveType == ModType.BEPINDLL) Loader = "BepInEx (DLL)";
             else if (archiveType == ModType.BEPINPATCHDLL) Loader = "BepInEx (Patch)";
             else if (archiveType == ModType.BEPINPATCHDIR) Loader = "BepInEx (Patch)";
-            else if (archiveType == ModType.MELONMOD) Loader = "MelonLoader";
             else if (archiveType == ModType.JSONNPC) Loader = "NPC (JSON)";
             else if (archiveType == ModType.STAGE) Loader = "Stage";
             else Loader = "N/A";
-
-            Location = ModLocation.LEGACY;
 
             HasAssets = true;
             Type = archiveType;
