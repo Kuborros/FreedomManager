@@ -25,7 +25,6 @@ namespace FreedomManager
         BEPINPATCHDIR,
         LIBRARY,
         JSONNPC,
-        STAGE,
         SPECIAL
     }
 
@@ -97,7 +96,6 @@ namespace FreedomManager
             else if (archiveType == ModType.BEPINPATCHDLL) Loader = "BepInEx (Patch)";
             else if (archiveType == ModType.BEPINPATCHDIR) Loader = "BepInEx (Patch)";
             else if (archiveType == ModType.JSONNPC) Loader = "NPC (JSON)";
-            else if (archiveType == ModType.STAGE) Loader = "Stage";
             else Loader = "N/A";
 
             HasAssets = true;

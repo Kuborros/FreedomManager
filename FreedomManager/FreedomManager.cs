@@ -2,7 +2,6 @@
 using FreedomManager.Mod;
 using FreedomManager.Net;
 using FreedomManager.Net.GitHub;
-using Microsoft.Build.Utilities;
 using Microsoft.Win32;
 using Onova;
 using Onova.Services;
@@ -18,7 +17,6 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using Task = System.Threading.Tasks.Task;
 
@@ -29,7 +27,6 @@ namespace FreedomManager
         bool bepisPresent = false;
         bool fp2Found = false;
         bool langUpdate = false;
-        //bool runningUnderWineOrMono = false;
         int columnIndex = 0;
         internal string tempname;
         internal List<ModUpdateInfo> modUpdates;
@@ -150,7 +147,7 @@ namespace FreedomManager
             {
                 checkForModUpdatesAsync(false);
             }
-            if (managerConfig.autoUpdateBepin)
+            if (managerConfig.autoUpdateBepin && fp2Found && bepisPresent)
             {
                 checkForBepInExUpdatesAsync(true);
             }
@@ -858,7 +855,7 @@ namespace FreedomManager
             if (listView1.FocusedItem != null) //Prevents the initial checking of every item from firing an event
             {
                 ModInfo info = (ModInfo)e.Item.Tag;
-                if (info.Type == ModType.JSONNPC || info.Type == ModType.STAGE || info.Type == ModType.SPECIAL || info.InternalMod)
+                if (info.Type == ModType.JSONNPC || info.Type == ModType.SPECIAL || info.InternalMod)
                 {
                     //These types cannot be disabled. Winforms UI does not let you show it nicely without custom drawing, so we just force the option always on.
                     e.Item.Checked = true;
@@ -1075,11 +1072,6 @@ namespace FreedomManager
         private void doorstopFileLogCheckBox_CheckedChanged(object sender, EventArgs e)
         {
             doorstopConfig.RedirectOutputLog = doorstopFileLogCheckBox.Checked;
-        }
-
-        private void disableMultiFolderBox_CheckedChanged(object sender, EventArgs e)
-        {
-
         }
 
         private async void bepinUpdateButton_Click(object sender, EventArgs e)
